@@ -85,7 +85,7 @@ export default function HomePage() {
               <div className="shelfTag">
                 <span className="tagEyebrow">GAME DESIGN</span>
                 <strong>EMPIRES THE UPRISING</strong>
-                <span className="tagType">COMING SOON</span>
+                <span className="tagType">IN DEVELOPMENT</span>
               </div>
             </a>
             {[2, 3].map((n) => (

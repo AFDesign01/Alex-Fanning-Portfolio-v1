@@ -162,6 +162,11 @@ nav a:hover{color:var(--red)}
 .slotDone{display:grid;place-items:center;padding:32px;background:#fff;border:2px solid var(--ink)}
 .slotDone img{width:80%;height:auto}
 .gameHero{padding-bottom:64px}
+.art{margin:0}
+.art a{display:block;cursor:zoom-in}
+.art img{display:block;width:100%;height:auto;box-shadow:0 16px 34px rgba(20,18,16,.16)}
+.art figcaption{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.artStack{display:flex;flex-direction:column;gap:36px}
 .gameSection{padding:0 0 72px}
 .gameSectionHead{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:14px}
 .gameSectionHead h2{font-size:clamp(34px,4vw,52px)}
@@ -185,7 +190,7 @@ nav a:hover{color:var(--red)}
 .gatherCols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
 .gatherCols h3{font-size:12px;font-weight:800;letter-spacing:.2em;margin:0 0 14px;border-bottom:2px solid #fff;padding-bottom:10px}
 .gatherCols ul{margin:0;padding-left:18px;font-size:15px;line-height:1.7}
-@media (max-width:760px){.gatherCols{grid-template-columns:1fr}}
+@media (max-width:760px){.gatherCols{grid-template-columns:1fr}.art a{overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:0 16px 34px rgba(20,18,16,.16)}.art img{width:auto;max-width:none;height:280px;box-shadow:none}.art figcaption:after{content:' Swipe to see every view.'}}
 
 /* case study pages */
 .caseBand{background:var(--c);color:var(--on);padding:56px 0 60px;margin-bottom:56px}

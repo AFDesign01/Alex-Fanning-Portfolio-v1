@@ -1,13 +1,26 @@
 import { SiteHeader, SiteFooter } from '../../components';
 
 export const metadata = {
-  title: 'Empires The Uprising (Coming Soon) — Alex Fanning',
-  description: 'Game design project by Alex Fanning. Case study coming soon.',
+  title: 'Empires The Uprising — Alex Fanning',
+  description: 'Game design work in progress by Alex Fanning: character sheets, 3D models and environment concepts for Empires The Uprising.',
   robots: { index: false },
 };
 
-// PLACEHOLDER PAGE. Every [bracketed] line and every dashed box is a stand-in.
-// Swap each Slot for a real <img> or <video> once the assets are gathered.
+// WORK IN PROGRESS. Real artwork is shown with <Art>. Dashed <Slot> boxes and
+// [bracketed] text are still placeholders for assets and copy to come.
+
+const ART = '/games/empires';
+
+function Art({ src, alt, caption, w, h }) {
+  return (
+    <figure className="art">
+      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt} (open full size)`}>
+        <img src={src} alt={alt} width={w} height={h} loading="lazy" />
+      </a>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
 
 function Slot({ kind = 'IMAGE', title, spec, note, ratio = '16/9', src }) {
   if (src) {
@@ -32,98 +45,47 @@ function Slot({ kind = 'IMAGE', title, spec, note, ratio = '16/9', src }) {
 }
 
 const facts = [
-  ['GENRE', '[e.g. Real-time strategy]'],
+  ['GENRE', '[e.g. Action RPG]'],
   ['PLATFORM', '[e.g. PC]'],
-  ['ENGINE', '[e.g. Unity / Unreal]'],
-  ['MY ROLE', '[e.g. Game & UI designer]'],
+  ['3D', 'Blender'],
+  ['MY ROLE', '[e.g. Game & character designer]'],
   ['TEAM', '[Solo / team size]'],
-  ['TIMELINE', '[e.g. 12 weeks, 2026]'],
+  ['STATUS', 'In development'],
 ];
 
-const sections = [
-  {
-    n: '01',
-    title: 'THE CONCEPT',
-    text: '[One or two short paragraphs: the elevator pitch. What is Empires The Uprising, who is it for, and what makes it different? Finish with the one-line hook.]',
-    slots: [
-      { title: 'Key art / title screen', spec: '1920 × 1080 PNG or JPG', note: 'The single best image of the game. This also becomes the shelf thumbnail.' },
-    ],
-  },
-  {
-    n: '02',
-    title: 'CORE GAMEPLAY LOOP',
-    text: '[Explain what the player does minute to minute, e.g. gather → build → defend → expand. Keep it to 3–5 steps.]',
-    slots: [
-      { title: 'Gameplay loop diagram', spec: '1600 × 900, exported from Illustrator or Figma', note: 'A simple flow diagram of the loop. Recruiters love seeing design thinking drawn out.' },
-      { kind: 'VIDEO', title: 'Gameplay clip', spec: '15–30 sec · MP4 · 1080p · no audio needed', note: 'One short clip showing the loop in action. Keep it under 10 MB so the page stays fast.' },
-    ],
-  },
-  {
-    n: '03',
-    title: 'WORLD & STORY',
-    text: '[The setting, the conflict and the factions in a few sentences. What is the uprising, and who is rising against whom?]',
-    grid: true,
-    slots: [
-      { title: 'Environment concept art', spec: '1600 × 900', ratio: '4/3' },
-      { title: 'Faction / character sheet', spec: '1600 × 1200', ratio: '4/3' },
-      { title: 'Moodboard', spec: '1600 × 1200', ratio: '4/3' },
-    ],
-  },
-  {
-    n: '04',
-    title: 'LEVEL DESIGN',
-    text: '[Walk through one level or map: the goal, the route the player takes, and one decision you made to improve the flow or difficulty.]',
-    grid: true,
-    slots: [
-      { title: 'Top-down map / layout sketch', spec: '1600 × 1200', ratio: '4/3', note: 'Before: blockout or paper sketch.' },
-      { title: 'Finished level screenshot', spec: '1600 × 1200', ratio: '4/3', note: 'After: the same area in the final build.' },
-    ],
-  },
-  {
-    n: '05',
-    title: 'UI, HUD & BRANDING',
-    text: '[This is where your graphic design background shines. Show the logo, the HUD, menus and icons, and explain the choices: readability, hierarchy, colour.]',
-    grid: true,
-    slots: [
-      { src: '/games/empires/logo-black.webp', title: 'Game logo', note: 'Logo on light. The white version is used in the header above.' },
-      { title: 'In-game HUD screenshot', spec: '1920 × 1080', ratio: '16/9' },
-      { title: 'Menu screens / icon set', spec: '1920 × 1080', ratio: '16/9' },
-    ],
-  },
-  {
-    n: '06',
-    title: 'PROCESS & ITERATION',
-    text: '[Show how the game changed: early sketches, playtest feedback and what you changed because of it. One honest "this did not work, so I…" story goes a long way.]',
-    grid: true,
-    slots: [
-      { title: 'Early sketches / paper prototype', spec: 'Photo or scan, 1600 × 1200', ratio: '4/3' },
-      { title: 'Playtest notes or before/after', spec: '1600 × 1200', ratio: '4/3' },
-    ],
-  },
-];
+function Head({ n, title }) {
+  return (
+    <div className="gameSectionHead">
+      <span className="stepNum">{n}</span>
+      <h2>{title}</h2>
+    </div>
+  );
+}
 
 const checklist = {
-  images: [
+  'got it': [
+    'Game logo, black and white',
+    'Arthur helmet sheet',
+    'Arthur 3D model with textures',
+    'Julia hood and helmet sheet',
+    'Megatower environment turnaround',
+  ],
+  'still to gather': [
     'Key art / title screen (1920 × 1080)',
-    'Gameplay loop diagram',
-    '2–3 concept art pieces (environment, characters, moodboard)',
-    'Level layout sketch + finished level screenshot',
-    'Game logo ✓ (received)',
-    'HUD screenshot + menu screens or icon set',
-    'Early sketches or paper prototype photos',
-  ],
-  videos: [
     'Trailer or showreel (60–90 sec, MP4, 1080p)',
-    'Short gameplay loop clip (15–30 sec, MP4)',
+    'Gameplay clip (15–30 sec, MP4)',
+    'Gameplay loop diagram',
+    'Level layout sketch + finished level screenshot',
+    'HUD screenshot + menu screens or icon set',
+    'Early sketches or playtest notes',
   ],
-  text: [
-    'Genre, platform, engine, role, team, timeline',
+  'text to write': [
+    'Genre, platform, role, team',
     'Elevator pitch (2–3 sentences)',
+    'Who Arthur and Julia are',
+    'What the Megatower is in the world',
     'Core loop in 3–5 steps',
-    'World and factions (a short paragraph)',
-    'One level design decision and why',
-    'One thing you changed after playtesting',
-    'What you learned / outcome',
+    'What you learned / what is next',
   ],
 };
 
@@ -136,9 +98,9 @@ export default function EmpiresPage() {
         <div className="shell">
           <div className="caseTags">
             <span className="pill">GAME DESIGN</span>
-            <span className="pill ghost">COMING SOON</span>
+            <span className="pill ghost">IN DEVELOPMENT</span>
           </div>
-          <h1 className="gameLogo"><img src="/games/empires/logo-white.webp" alt="Empires The Uprising" width="1400" height="474" /></h1>
+          <h1 className="gameLogo"><img src={`${ART}/logo-white.webp`} alt="Empires The Uprising" width="1400" height="474" /></h1>
           <p className="caseIntro">[Short intro: one or two sentences that sum up the game and your role in it.]</p>
           <dl className="caseFacts">
             {facts.map(([k, v]) => (
@@ -149,28 +111,72 @@ export default function EmpiresPage() {
       </section>
 
       <section className="shell gameHero">
-        <Slot kind="VIDEO" title="Trailer / showreel" spec="60–90 sec · MP4 · 1080p · under 25 MB" note="Lead with motion. A short trailer is the first thing a studio will watch." />
+        <Art
+          src={`${ART}/arthur-model-textures.webp`} w={2400} h={973}
+          alt="Arthur, a 3D game model in bone and steel armour with a green crystal crest, shown front, side, back and three-quarter with his war hammer"
+          caption="Arthur: game model with textures, progress 1. 3.0 m to the top of the helmet, hammer 2.15 m. Rendered in Blender."
+        />
       </section>
 
-      {sections.map((s) => (
-        <section key={s.n} className="shell gameSection">
-          <div className="gameSectionHead">
-            <span className="stepNum">{s.n}</span>
-            <h2>{s.title}</h2>
-          </div>
-          <p className="placeholderText">{s.text}</p>
-          <div className={s.grid ? 'slotGrid' : 'slotStack'}>
-            {s.slots.map((slot) => <Slot key={slot.title} {...slot} />)}
-          </div>
-        </section>
-      ))}
+      <section className="shell gameSection">
+        <Head n="01" title="THE CONCEPT" />
+        <p className="placeholderText">[One or two short paragraphs: the elevator pitch. What is Empires The Uprising, who is it for, and what makes it different? Finish with the one-line hook.]</p>
+        <div className="slotGrid">
+          <Slot title="Key art / title screen" spec="1920 × 1080 PNG or JPG" note="The single best image of the game." />
+          <Slot kind="VIDEO" title="Trailer / showreel" spec="60–90 sec · MP4 · 1080p" note="A short trailer or turntable reel is the first thing a studio will watch." />
+        </div>
+      </section>
 
       <section className="shell gameSection">
-        <div className="gameSectionHead">
-          <span className="stepNum">07</span>
-          <h2>TOOLS & OUTCOME</h2>
+        <Head n="02" title="CHARACTERS" />
+        <p className="placeholderText">[Who are Arthur and Julia? Their role in the story, and the idea behind each design: shapes, materials, what the silhouette should say.]</p>
+        <div className="artStack">
+          <Art
+            src={`${ART}/arthur-helmet-sheet.webp`} w={2400} h={783}
+            alt="Arthur's helmet and fur mantle in front, three-quarter, side and back views, with a glowing green crystal crest and horns"
+            caption="Arthur: helmet and mantle, front, three-quarter, side and back."
+          />
+          <Art
+            src={`${ART}/julia-hood-sheet.webp`} w={1800} h={999}
+            alt="Julia's hooded scale-mail helmet in front, three-quarter and side views"
+            caption="Julia: the captain's visor in the hood, front, three-quarter and side."
+          />
         </div>
-        <p className="placeholderText">[List the software used, then a short closing paragraph: what you learned, what you would do next, and a link to play it (itch.io, Steam or a build) if there is one.]</p>
+      </section>
+
+      <section className="shell gameSection">
+        <Head n="03" title="ENVIRONMENT" />
+        <p className="placeholderText">[What is the Megatower, and where does it sit in the world? Explain the story the ruin tells: why it is sheared, stripped and overgrown.]</p>
+        <Art
+          src={`${ART}/megatower-turnaround.webp`} w={2400} h={794}
+          alt="The Megatower, a ruined 176 metre tower overgrown with trees, shown front, left, back and right with height markers"
+          caption="Megatower turnaround: 176 m, front, left side, back and right side."
+        />
+      </section>
+
+      <section className="shell gameSection">
+        <Head n="04" title="GAMEPLAY & LEVELS" />
+        <p className="placeholderText">[What the player does minute to minute, and one level or area walked through: the goal, the route and one design decision.]</p>
+        <div className="slotGrid">
+          <Slot title="Gameplay loop diagram" spec="1600 × 900" />
+          <Slot kind="VIDEO" title="Gameplay clip" spec="15–30 sec · MP4 · 1080p" />
+          <Slot title="Level layout / blockout" spec="1600 × 900" />
+        </div>
+      </section>
+
+      <section className="shell gameSection">
+        <Head n="05" title="UI, HUD & BRANDING" />
+        <p className="placeholderText">[This is where your graphic design background shines. Explain the logo, and show the HUD, menus and icons: readability, hierarchy, colour.]</p>
+        <div className="slotGrid">
+          <Slot src={`${ART}/logo-black.webp`} title="Empires The Uprising logo" note="Game logo, black on light." />
+          <Slot title="In-game HUD screenshot" spec="1920 × 1080" />
+          <Slot title="Menu screens / icon set" spec="1920 × 1080" />
+        </div>
+      </section>
+
+      <section className="shell gameSection">
+        <Head n="06" title="TOOLS & WHAT'S NEXT" />
+        <p className="placeholderText">[Software used (Blender so far), what you have learned, and what comes next for the project.]</p>
       </section>
 
       <section className="gatherList">
