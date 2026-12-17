@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { projects, typeLabel } from '../../projectsData';
 import { SiteHeader, SiteFooter } from '../../components';
+import { shareImage } from '../../siteMeta';
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -12,6 +13,21 @@ export function generateMetadata({ params }) {
   return {
     title: `${project.name} — Alex Fanning`,
     description: project.intro,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      type: 'article',
+      url: `/projects/${project.slug}`,
+      siteName: 'Alex Fanning',
+      title: `${project.name} — Alex Fanning, Graphic Designer`,
+      description: project.intro,
+      images: [shareImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.name} — Alex Fanning, Graphic Designer`,
+      description: project.intro,
+      images: [shareImage.url],
+    },
   };
 }
 
